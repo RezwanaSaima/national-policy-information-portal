@@ -1,0 +1,146 @@
+{
+  "portal": {
+    "government": "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার",
+    "title": "জাতীয় নীতি তথ্য পোর্টাল",
+    "name1": "জাতীয় নীতি",
+    "name2": "তথ্য পোর্টাল",
+    "subtitle": "সরকারি নীতি, আইন, বিধি, পরিপত্র এবং সরকারি নথির জন্য আপনার বিশ্বস্ত উৎস।",
+    "overview": "পোর্টালের সংক্ষিপ্ত বিবরণ",
+    "status": "পোর্টালের অবস্থা",
+    "statusLive": "সক্রিয়",
+    "statusOnline": "অনলাইন",
+    "footer": "সকল তথ্য সরকারি উৎস থেকে সংগৃহীত এবং নিয়মিত হালনাগাদ করা হয়।"
+  },
+  "nav": {
+    "label": "নেভিগেশন",
+    "dashboard": "ড্যাশবোর্ড",
+    "search": "নীতি অনুসন্ধান",
+    "documents": "নথিপত্র",
+    "acts": "আইন ও বিধি",
+    "circulars": "পরিপত্র",
+    "favorites": "পছন্দসই",
+    "bookmarks": "বুকমার্ক",
+    "history": "ইতিহাস",
+    "ministries": "মন্ত্রণালয়",
+    "gazettes": "গেজেট",
+    "help": "সহায়তা",
+    "admin": "অ্যাডমিন",
+    "voice": "ভয়েস অনুসন্ধান",
+    "openMenu": "নেভিগেশন মেনু খুলুন",
+    "closeMenu": "নেভিগেশন মেনু বন্ধ করুন"
+  },
+  "brand": {
+    "acronym": "এনপিআইপি",
+    "tagline": "নীতি পোর্টাল"
+  },
+  "search": {
+    "placeholder": "আপনার প্রশ্ন বা কীওয়ার্ড লিখুন (বাংলা বা ইংরেজি)...",
+    "button": "অনুসন্ধান",
+    "popular": "জনপ্রিয় অনুসন্ধান",
+    "filters": {
+      "acts": "আইন ও বিল",
+      "budget": "বাজেট ২০২৪",
+      "circulars": "পরিপত্র",
+      "education": "শিক্ষানীতি",
+      "health": "স্বাস্থ্য বিধিমালা",
+      "labour": "শ্রম আইন"
+    }
+  },
+  "ministry": {
+    "explore": "মন্ত্রণালয় অন্বেষণ",
+    "viewAll": "সব দেখুন",
+    "docs": "নথি",
+    "documents": "নথিপত্র"
+  },
+  "category": {
+    "browse": "বিভাগ অনুযায়ী দেখুন",
+    "viewAll": "সব দেখুন",
+    "quickAccess": "দ্রুত অ্যাক্সেস"
+  },
+  "document": {
+    "recentlyAdded": "সম্প্রতি যোগ করা নথি",
+    "browseByCategory": "বিভাগ অনুযায়ী দেখুন",
+    "viewAll": "সব দেখুন",
+    "seeAll": "সব দেখুন",
+    "page": "পৃষ্ঠা",
+    "relevance": "প্রাসঙ্গিকতা"
+  },
+  "map": {
+    "title": "অবস্থান অনুযায়ী সরকারি সেবা অন্বেষণ",
+    "seeMore": "আরও দেখুন",
+    "openMap": "মানচিত্র খুলুন",
+    "capital": "রাজধানী",
+    "division": "বিভাগ",
+    "totalServices": "মোট সেবা"
+  },
+  "stats": {
+    "total": "মোট নথি",
+    "ministries": "মন্ত্রণালয়",
+    "acts": "আইন ও বিধি",
+    "circulars": "পরিপত্র",
+    "gazettes": "গেজেট",
+    "visitors": "আজকের দর্শনার্থী",
+    "dataNote": "তথ্য সরকারি প্রকাশনা থেকে সংগৃহীত"
+  },
+  "qa": {
+    "yourQuestion": "আপনার প্রশ্ন",
+    "answer": "উত্তর",
+    "relevantSection": "প্রাসঙ্গিক অনুচ্ছেদ",
+    "sources": "উৎস",
+    "newSearch": "নতুন অনুসন্ধান",
+    "openDocument": "নথি খুলুন",
+    "retry": "আবার চেষ্টা করুন",
+    "searchError": "অনুসন্ধান ব্যর্থ হয়েছে। আবার চেষ্টা করুন।"
+  },
+  "voice": {
+    "startRecording": "প্রশ্ন রেকর্ড করতে ক্লিক করুন",
+    "stopRecording": "রেকর্ডিং থামাতে ক্লিক করুন",
+    "recording": "শুনছি… থামাতে মাইক্রোফোনে ক্লিক করুন",
+    "processing": "অডিও ট্রান্সক্রাইব করা হচ্ছে…"
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  },
+  "chat": {
+    "title": "নীতি প্রশ্নোত্তর",
+    "new": "নতুন",
+    "history": "ইতিহাস",
+    "officialResponse": "আনুষ্ঠানিক প্রতিক্রিয়া",
+    "yourQuestion": "আপনার প্রশ্ন",
+    "keyPoints": "মূল বিষয়সমূহ",
+    "policyReferences": "নীতি তথ্যসূত্র",
+    "relatedQuestions": "সম্পর্কিত প্রশ্ন",
+    "sourceDocuments": "তথ্যসূত্র দলিল",
+    "evidenceSupported": "সরকারি উৎস দ্বারা সমর্থিত",
+    "evidenceInsufficient": "অপর্যাপ্ত সরকারি তথ্য",
+    "evidencePartial": "আংশিকভাবে সমর্থিত",
+    "emptyTitle": "আপনার নীতি প্রশ্ন করুন",
+    "emptySubtitle": "ছয়টি প্রধান মন্ত্রণালয় থেকে সরকারি আইন, নীতিমালা এবং বিধিমালা খুঁজুন।",
+    "submitHint": "Enter → জমা দিন · Shift+Enter → নতুন লাইন",
+    "attachLabel": "ফাইল সংযুক্ত করুন"
+  },
+  "common": {
+    "loading": "লোড হচ্ছে...",
+    "error": "কিছু সমস্যা হয়েছে",
+    "retry": "আবার চেষ্টা করুন",
+    "close": "বন্ধ করুন",
+    "cancel": "বাতিল",
+    "confirm": "নিশ্চিত করুন",
+    "search": "অনুসন্ধান",
+    "filter": "ছাঁকনি",
+    "viewAll": "সব দেখুন",
+    "seeAll": "সব দেখুন",
+    "back": "পেছনে যান",
+    "login": "লগইন",
+    "welcome": "স্বাগতম",
+    "guest": "অতিথি",
+    "darkMode": "ডার্ক মোডে যান",
+    "lightMode": "লাইট মোডে যান",
+    "notifications": "বিজ্ঞপ্তি",
+    "download": "ডাউনলোড",
+    "privacyPolicy": "গোপনীয়তা নীতি",
+    "termsOfUse": "ব্যবহারের শর্তাবলী",
+    "accessibility": "অ্যাক্সেসিবিলিটি"
+  }
+}

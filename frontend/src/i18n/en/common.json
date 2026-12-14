@@ -1,0 +1,146 @@
+{
+  "portal": {
+    "government": "Government of the People's Republic of Bangladesh",
+    "title": "National Policy Information Portal",
+    "name1": "National Policy",
+    "name2": "Information Portal",
+    "subtitle": "Your trusted source for official policies, acts, rules, circulars and government documents.",
+    "overview": "Portal Overview",
+    "status": "Portal Status",
+    "statusLive": "Live",
+    "statusOnline": "online",
+    "footer": "All information is collected from official sources and regularly updated."
+  },
+  "nav": {
+    "label": "Navigation",
+    "dashboard": "Dashboard",
+    "search": "Policy Search",
+    "documents": "Documents",
+    "acts": "Acts & Laws",
+    "circulars": "Circulars",
+    "favorites": "Favorites",
+    "bookmarks": "Bookmarks",
+    "history": "History",
+    "ministries": "Ministries",
+    "gazettes": "Gazettes",
+    "help": "Help & Support",
+    "admin": "Admin",
+    "voice": "Voice Search",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "brand": {
+    "acronym": "NPIP",
+    "tagline": "Policy Portal"
+  },
+  "search": {
+    "placeholder": "Type your question or keywords (Bangla or English)...",
+    "button": "Search",
+    "popular": "Popular searches",
+    "filters": {
+      "acts": "Acts & Bills",
+      "budget": "Budget 2024",
+      "circulars": "Circulars",
+      "education": "Education Policy",
+      "health": "Health Rules",
+      "labour": "Labour Laws"
+    }
+  },
+  "ministry": {
+    "explore": "Explore Ministries",
+    "viewAll": "View All",
+    "docs": "docs",
+    "documents": "documents"
+  },
+  "category": {
+    "browse": "Browse by Category",
+    "viewAll": "View All",
+    "quickAccess": "Quick Access"
+  },
+  "document": {
+    "recentlyAdded": "Recently Added Documents",
+    "browseByCategory": "Browse by Category",
+    "viewAll": "View All",
+    "seeAll": "See All",
+    "page": "Page",
+    "relevance": "Relevance"
+  },
+  "map": {
+    "title": "Explore Government Services by Location",
+    "seeMore": "See More",
+    "openMap": "Open Map",
+    "capital": "Capital",
+    "division": "Division",
+    "totalServices": "Total services"
+  },
+  "stats": {
+    "total": "Total Documents",
+    "ministries": "Ministries",
+    "acts": "Acts & Laws",
+    "circulars": "Circulars",
+    "gazettes": "Gazettes",
+    "visitors": "Visitors Today",
+    "dataNote": "Data sourced from official government publications"
+  },
+  "qa": {
+    "yourQuestion": "Your Question",
+    "answer": "Answer",
+    "relevantSection": "Relevant Section",
+    "sources": "Sources",
+    "newSearch": "New Search",
+    "openDocument": "Open document",
+    "retry": "Try again",
+    "searchError": "Search failed. Please try again."
+  },
+  "voice": {
+    "startRecording": "Click to record your question",
+    "stopRecording": "Click to stop recording",
+    "recording": "Listening… click the microphone to stop",
+    "processing": "Transcribing audio…"
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  },
+  "chat": {
+    "title": "Policy Q&A",
+    "new": "New",
+    "history": "History",
+    "officialResponse": "Official Response",
+    "yourQuestion": "Your Question",
+    "keyPoints": "Key Points",
+    "policyReferences": "Policy References",
+    "relatedQuestions": "Related Questions",
+    "sourceDocuments": "Source Documents",
+    "evidenceSupported": "Supported by official sources",
+    "evidenceInsufficient": "Insufficient official evidence",
+    "evidencePartial": "Partially supported",
+    "emptyTitle": "Ask Your Policy Question",
+    "emptySubtitle": "Search through official government acts, policies, and regulations from six key ministries.",
+    "submitHint": "Enter to submit · Shift+Enter for new line",
+    "attachLabel": "Attach file (coming soon)"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "search": "Search",
+    "filter": "Filter",
+    "viewAll": "View All",
+    "seeAll": "See All",
+    "back": "Back",
+    "login": "Login",
+    "welcome": "Welcome",
+    "guest": "Guest",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode",
+    "notifications": "Notifications",
+    "download": "Download",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfUse": "Terms of Use",
+    "accessibility": "Accessibility"
+  }
+}

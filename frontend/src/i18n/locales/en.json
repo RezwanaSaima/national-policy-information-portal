@@ -1,0 +1,83 @@
+{
+  "portal": {
+    "government": "Government of the People's Republic of Bangladesh",
+    "title": "National Policy Information Portal",
+    "name1": "National Policy",
+    "name2": "Information Portal",
+    "subtitle": "Your trusted source for official policies, acts, rules, circulars and government documents.",
+    "overview": "Portal Overview",
+    "status": "Portal Status",
+    "statusLive": "Live",
+    "statusOnline": "online",
+    "footer": "All information is collected from official sources and regularly updated."
+  },
+  "nav": {
+    "dashboard":  "Dashboard",
+    "search":     "Policy Search",
+    "documents":  "Documents",
+    "acts":       "Acts & Laws",
+    "circulars":  "Circulars",
+    "favorites":  "Favorites",
+    "bookmarks":  "Bookmarks",
+    "history":    "History",
+    "ministries": "Ministries",
+    "gazettes":   "Gazettes",
+    "help":       "Help & Support",
+    "admin":      "Admin",
+    "label":      "Navigation",
+    "openMenu":   "Open navigation menu",
+    "closeMenu":  "Close navigation menu"
+  },
+  "search": {
+    "placeholder": "Search Across Official Policies, Acts, Rules, Circulars & More",
+    "button":      "Search",
+    "popular":     "Popular searches"
+  },
+  "ministry": {
+    "explore":  "Explore Ministries",
+    "viewAll":  "View All",
+    "documents": "documents"
+  },
+  "document": {
+    "recentlyAdded":    "Recently Added Documents",
+    "browseByCategory": "Browse by Category",
+    "viewAll":          "View All",
+    "page":             "Page",
+    "relevance":        "Relevance"
+  },
+  "stats": {
+    "total":        "Total Documents",
+    "ministries":   "Ministries",
+    "acts":         "Acts & Laws",
+    "circulars":    "Circulars",
+    "gazettes":     "Gazettes",
+    "visitors":     "Visitors Today",
+    "dataNote":     "Data sourced from official government publications"
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  },
+  "common": {
+    "loading":        "Loading...",
+    "error":          "Something went wrong",
+    "retry":          "Retry",
+    "close":          "Close",
+    "cancel":         "Cancel",
+    "confirm":        "Confirm",
+    "search":         "Search",
+    "filter":         "Filter",
+    "viewAll":        "View All",
+    "back":           "Back",
+    "login":          "Login",
+    "welcome":        "Welcome",
+    "guest":          "Guest",
+    "darkMode":       "Switch to dark mode",
+    "lightMode":      "Switch to light mode",
+    "notifications":  "Notifications",
+    "download":       "Download",
+    "privacyPolicy":  "Privacy Policy",
+    "termsOfUse":     "Terms of Use",
+    "accessibility":  "Accessibility"
+  }
+}

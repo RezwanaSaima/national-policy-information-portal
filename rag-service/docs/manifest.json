@@ -1,0 +1,72 @@
+[
+  {
+    "file_path": "docs/budget_brief_2024_25.pdf",
+    "ministry_id": "mof",
+    "doc_type": "policy",
+    "title": "National Budget 2024-25 at a Glance",
+    "title_bn": "জাতীয় বাজেট ২০২৪-২৫ একনজরে",
+    "date": "2024-06-06",
+    "language": "EN",
+    "file_url": "https://mof.portal.gov.bd/sites/default/files/files/mof.portal.gov.bd/budget_mof/020ecd9a_fcbc_4ae4_962a_c1700f92e6f3/Brief_ST_00%20(1).pdf"
+  },
+  {
+    "file_path": "docs/ber_2024_executive_summary.pdf",
+    "ministry_id": "mof",
+    "doc_type": "policy",
+    "title": "Bangladesh Economic Review 2024 — Executive Summary",
+    "title_bn": "বাংলাদেশ অর্থনৈতিক সমীক্ষা ২০২৪ — নির্বাহী সারসংক্ষেপ",
+    "date": "2024-01-01",
+    "language": "EN",
+    "file_url": "https://mof.portal.gov.bd/sites/default/files/files/mof.portal.gov.bd/page/f2d8fabb_29c1_423a_9d37_cdb500260002/BER_2024_09.%20Executive_Summary_Eng_U.pdf"
+  },
+  {
+    "file_path": "docs/ber_2024_chapter7_agriculture.pdf",
+    "ministry_id": "mof",
+    "doc_type": "policy",
+    "title": "Bangladesh Economic Review 2024 — Chapter 7: Agriculture",
+    "title_bn": "বাংলাদেশ অর্থনৈতিক সমীক্ষা ২০২৪ — অধ্যায় ৭: কৃষি",
+    "date": "2024-01-01",
+    "language": "EN",
+    "file_url": "https://mof.portal.gov.bd/sites/default/files/files/mof.portal.gov.bd/page/f2d8fabb_29c1_423a_9d37_cdb500260002/BER_2024_16.%20Chapter-7_Eng.pdf"
+  },
+  {
+    "file_path": "docs/labour_act_2006_amendment_2018.pdf",
+    "ministry_id": "mle",
+    "doc_type": "act",
+    "title": "Bangladesh Labour Act, 2006 (up to Amendment 2018)",
+    "title_bn": "বাংলাদেশ শ্রম আইন, ২০০৬ (সংশোধনী ২০১৮ পর্যন্ত)",
+    "date": "2018-01-01",
+    "language": "EN",
+    "file_url": "https://mole.portal.gov.bd/sites/default/files/files/mole.portal.gov.bd/legislative_information/9934fb16_a880_45fd_9274_908038afa8b6/Labour%20Law%202006.pdf"
+  },
+  {
+    "file_path": "docs/national_adaptation_plan_2023_2050.pdf",
+    "ministry_id": "moef",
+    "doc_type": "policy",
+    "title": "National Adaptation Plan of Bangladesh (2023–2050)",
+    "title_bn": "বাংলাদেশের জাতীয় অভিযোজন পরিকল্পনা (২০২৩–২০৫০)",
+    "date": "2023-01-01",
+    "language": "EN",
+    "file_url": "https://moef.portal.gov.bd/sites/default/files/files/moef.portal.gov.bd/npfblock/903c6d55_3fa3_4d24_a4e1_0611eaa3cb69/National%20Adaptation%20Plan%20of%20Bangladesh%20(2023-2050)%20(1).pdf"
+  },
+  {
+    "file_path": "docs/ndc_roadmap_sectoral_action_plan.pdf",
+    "ministry_id": "moef",
+    "doc_type": "policy",
+    "title": "Bangladesh NDC Roadmap and Sectoral Action Plan",
+    "title_bn": "বাংলাদেশের এনডিসি রোডম্যাপ এবং সেক্টরাল অ্যাকশন প্ল্যান",
+    "date": "2022-11-01",
+    "language": "EN",
+    "file_url": "https://moef.portal.gov.bd/sites/default/files/files/moef.portal.gov.bd/page/ac0ce881_4b1d_4844_a426_1b6ee36d2453/NDC%20Roadmap%20and%20Sectoral%20Action%20%20Plan.pdf"
+  },
+  {
+    "file_path": "docs/gazette_modmr_2024_07.pdf",
+    "ministry_id": "modmr",
+    "doc_type": "gazette",
+    "title": "Bangladesh Gazette — Ministry of Disaster Management and Relief (July 2024)",
+    "title_bn": "বাংলাদেশ গেজেট — দুর্যোগ ব্যবস্থাপনা ও ত্রাণ মন্ত্রণালয় (জুলাই ২০২৪)",
+    "date": "2024-07-02",
+    "language": "BN",
+    "file_url": "http://modmr.portal.gov.bd/sites/default/files/files/modmr.portal.gov.bd/news/9e39ed21_7337_4388_bb60_afb45611dd8e/Bangladesh%20Gazette%20Ministry%20of%20Disaster%20Management%20and%20Relief%202.7.24.pdf"
+  }
+]

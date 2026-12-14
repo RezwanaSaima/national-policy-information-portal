@@ -1,0 +1,43 @@
+# ── Python ────────────────────────────────────────────────────────
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.venv/
+**/venv/
+**/.pytest_cache/
+**/htmlcov/
+**/.coverage
+**/dist-info/
+rag-service/eval/test_set.jsonl
+
+# ── Node ──────────────────────────────────────────────────────────
+**/node_modules/
+**/dist/
+**/build/
+**/.next/
+
+# ── Secrets ───────────────────────────────────────────────────────
+**/.env
+# Keep .env.example — it's documentation, not secrets
+
+# ── Logs ──────────────────────────────────────────────────────────
+**/*.log
+**/logs/
+
+# ── Dev tooling ───────────────────────────────────────────────────
+.git/
+.gitignore
+**/.editorconfig
+**/.eslintrc*
+**/.prettierrc*
+**/tsconfig*.json
+
+# ── Docs and design assets ────────────────────────────────────────
+*.md
+design-reference/
+docs/
+
+# ── OS artefacts ─────────────────────────────────────────────────
+**/.DS_Store
+**/Thumbs.db

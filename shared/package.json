@@ -1,0 +1,10 @@
+{
+  "name": "@npip/shared",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "constants/index.js",
+  "exports": {
+    ".": "./constants/index.js",
+    "./constants": "./constants/index.js"
+  }
+}

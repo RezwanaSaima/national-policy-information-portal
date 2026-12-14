@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build -w frontend",
+  "outputDirectory": "frontend/dist",
+  "installCommand": "npm install",
+  "rewrites": [
+    { "source": "/rag/:path*", "destination": "https://npip-rag-service.onrender.com/:path*" },
+    { "source": "/api/:path*", "destination": "https://npip-gateway.onrender.com/api/:path*" }
+  ]
+}

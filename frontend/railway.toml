@@ -1,0 +1,17 @@
+[build]
+builder        = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath      = "/"
+healthcheckTimeout   = 60
+restartPolicyType    = "ON_FAILURE"
+restartPolicyMaxRetries = 5
+
+# ── Railway environment variables (set in Railway dashboard) ──────
+# GATEWAY_URL = http://gateway.railway.internal:4000
+#
+# This variable is injected into nginx at container start via envsubst.
+# It tells the nginx proxy where to forward /api/* requests.
+# Use the Railway private network URL (*.railway.internal) so traffic
+# stays inside Railway's private network and doesn't leave via public internet.

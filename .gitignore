@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+*.log
+*.err
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Process output files (created by concurrently / dev scripts)
+gateway/gateway_err.txt
+gateway/gateway_out.txt
+gateway/o.txt
+frontend/vite.err
+frontend/vite.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+qdrant_data/
+
+# ML model caches (large binary files — download at runtime)
+rag-service/.cache/
+rag-service/models/
+*.bin
+*.safetensors
+*.gguf
+
+# Temporary / scratch files
+*.tmp
+*.bak

@@ -1,0 +1,103 @@
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { AppSidebar, MainContent, SourcePanel } from '@/components/layout'
+import { DashboardHeader }   from './components/DashboardHeader'
+import { SearchSection }     from './components/SearchSection'
+import { QAPanel }           from './components/QAPanel'
+import { PopularQuestions }  from './components/PopularQuestions'
+import { MinistriesSection } from './components/MinistriesSection'
+import { CategorySection }   from './components/CategorySection'
+import { BangladeshMap }     from './components/BangladeshMap'
+import { TrustSection }      from './components/TrustSection'
+import { RecentDocuments }   from './components/RecentDocuments'
+import { PortalOverview }    from './components/PortalOverview'
+import { DashboardFooter }   from './components/DashboardFooter'
+import { useSearch }         from '@/hooks/useSearch'
+import { useUIStore }        from '@/store'
+
+export default function Dashboard() {
+  const { language } = useUIStore()
+  const [currentQuery, setCurrentQuery] = useState('')
+
+  const { mutate, data, isPending, error, reset } = useSearch()
+
+  const handleSearch = (q) => {
+    setCurrentQuery(q)
+    mutate({ q, language, limit: 5 })
+  }
+
+  const handleNewSearch = () => {
+    reset()
+    setCurrentQuery('')
+  }
+
+  const showQA = !!data || isPending || !!error
+
+  return (
+    <div className="h-[100dvh] flex flex-col overflow-hidden bg-navy-950">
+
+      {/* Full-bleed government header — Parliament SVG + flag + branding + controls.
+          DashboardHeader already contains MobileNav (hamburger + drawer) for mobile. */}
+      <DashboardHeader />
+
+      {/* Body row: sidebar | main content | right panel */}
+      <div className="app-shell-body flex flex-1 overflow-hidden">
+
+        {/* Desktop sidebar — hidden below md breakpoint */}
+        <AppSidebar className="hidden md:flex" />
+
+        <MainContent>
+          {/* Search bar — always visible at the top of main content */}
+          <div className="px-4 lg:px-6 pt-5 pb-3">
+            <SearchSection onSearch={handleSearch} isLoading={isPending} />
+          </div>
+
+          {/* Animated toggle: Q&A results view ↔ browse/discovery view */}
+          <AnimatePresence mode="wait">
+            {showQA ? (
+              <motion.div
+                key="qa"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="px-4 lg:px-6 py-6"
+              >
+                <QAPanel
+                  question={currentQuery}
+                  data={data}
+                  isLoading={isPending}
+                  error={error?.message}
+                  onNewSearch={handleNewSearch}
+                />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="browse"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="px-4 lg:px-6 space-y-10 landscape:space-y-7 pt-5 landscape:pt-3 pb-4"
+              >
+                <PopularQuestions onSearch={handleSearch} />
+                <MinistriesSection />
+                <CategorySection />
+                <BangladeshMap />
+                <TrustSection />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <DashboardFooter />
+        </MainContent>
+
+        <SourcePanel>
+          <RecentDocuments />
+          <PortalOverview />
+        </SourcePanel>
+
+      </div>
+    </div>
+  )
+}

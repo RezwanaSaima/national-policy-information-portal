@@ -1,0 +1,164 @@
+# ─────────────────────────────────────────────────────────────────
+#  NPIP — National Policy Information Portal
+#  Local development stack
+#
+#  Quick start:
+#    cp .env.example .env          # fill in GROQ_API_KEY + JWT_SECRET
+#    cp gateway/.env.example gateway/.env
+#    cp rag-service/.env.example rag-service/.env
+#    docker compose up --build
+#
+#  After first startup the RAG service downloads BGE-M3 (~4.5 GB).
+#  Subsequent starts reuse the rag_model_cache volume.
+# ─────────────────────────────────────────────────────────────────
+
+x-restart: &restart
+  restart: unless-stopped
+
+networks:
+  npip:
+    driver: bridge
+
+volumes:
+  qdrant_data:
+  postgres_data:
+  redis_data:
+  rag_model_cache:      # BGE-M3 + reranker weights — persisted across restarts
+
+# ── Infrastructure services ───────────────────────────────────────
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.11.0
+    <<: *restart
+    ports:
+      - '6333:6333'
+      - '6334:6334'
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - npip
+    healthcheck:
+      test: ['CMD-SHELL', 'bash -c "echo > /dev/tcp/localhost/6333"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  postgres:
+    image: postgres:16-alpine
+    <<: *restart
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_DB:       npip
+      POSTGRES_USER:     npip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-npip_dev_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    networks:
+      - npip
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U npip -d npip']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    <<: *restart
+    ports:
+      - '6379:6379'
+    command: >
+      redis-server
+      --appendonly yes
+      --requirepass ${REDIS_PASSWORD:-npip_dev_redis}
+    volumes:
+      - redis_data:/data
+    networks:
+      - npip
+    healthcheck:
+      test: ['CMD', 'redis-cli', '-a', 'npip_dev_redis', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+# ── Application services ──────────────────────────────────────────
+
+  rag-service:
+    build:
+      context: ./rag-service
+      dockerfile: Dockerfile
+    <<: *restart
+    ports:
+      - '8000:8000'
+    environment:
+      ENVIRONMENT:    production
+      QDRANT_URL:     http://qdrant:6333
+      HF_HOME:        /model_cache
+      TRANSFORMERS_CACHE: /model_cache
+    env_file:
+      - rag-service/.env
+    volumes:
+      - rag_model_cache:/model_cache
+    networks:
+      - npip
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:8000/api/v1/health || exit 1']
+      interval: 30s
+      timeout: 15s
+      retries: 10
+      start_period: 600s    # BGE-M3 download (~4.5 GB) on first run takes 5-10 min
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    <<: *restart
+    ports:
+      - '4000:4000'
+    environment:
+      NODE_ENV:          production
+      RAG_SERVICE_URL:   http://rag-service:8000
+      DATABASE_URL:      postgres://npip:${POSTGRES_PASSWORD:-npip_dev_password}@postgres:5432/npip
+      REDIS_URL:         redis://:${REDIS_PASSWORD:-npip_dev_redis}@redis:6379
+      CORS_ORIGINS:      http://localhost:3000,http://localhost:4000
+    env_file:
+      - gateway/.env
+    networks:
+      - npip
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rag-service:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:4000/health || exit 1']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    <<: *restart
+    ports:
+      - '3000:80'
+    environment:
+      GATEWAY_URL: http://gateway:4000
+      NGINX_ENVSUBST_FILTER: GATEWAY_URL   # only substitute this var; leave $uri/$host etc. untouched
+    networks:
+      - npip
+    depends_on:
+      gateway:
+        condition: service_healthy

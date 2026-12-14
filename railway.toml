@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────────
+#  NPIP — Railway Monorepo Configuration
+#
+#  This is a MONOREPO. Each subdirectory is a separate Railway service.
+#  Do NOT configure a single service here — use the per-service files:
+#
+#    gateway/railway.toml      — Node.js API gateway (port 4000)
+#    rag-service/railway.toml  — Python RAG service  (port 8000)
+#    frontend/railway.toml     — React + nginx SPA   (port 80)
+#
+#  ── How to deploy on Railway ─────────────────────────────────────
+#
+#  1. Create a new Railway project.
+#
+#  2. Add three services from GitHub:
+#        Service A  →  Root Directory: gateway/
+#        Service B  →  Root Directory: rag-service/
+#        Service C  →  Root Directory: frontend/
+#
+#     Railway will read the railway.toml in each root directory automatically.
+#
+#  3. Add Railway plugins (in the same project):
+#        • PostgreSQL  — copy the DATABASE_URL into gateway service variables
+#        • Redis       — copy the REDIS_URL into gateway service variables
+#
+#  4. For Qdrant: use Qdrant Cloud (https://cloud.qdrant.io).
+#     Free tier gives 1 GB which is enough for ~50 000 NPIP documents.
+#     Copy the cluster URL + API key into rag-service variables.
+#
+#  5. Set environment variables per service (see comments in each railway.toml).
+#     Minimum required:
+#        gateway     : JWT_SECRET, GROQ_API_KEY, DATABASE_URL, REDIS_URL
+#        rag-service : JWT_SECRET, GROQ_API_KEY, QDRANT_URL, QDRANT_API_KEY
+#        frontend    : GATEWAY_URL=http://gateway.railway.internal:4000
+#
+#  6. Deploy all three services.
+#     • gateway and rag-service will be healthy in ~2 min.
+#     • frontend will be healthy in ~1 min.
+#     • rag-service: on the FIRST deploy, BGE-M3 downloads (~4.5 GB).
+#       Mount a Railway volume to /model_cache to persist it.
+#
+#  7. Set CORS_ORIGINS on gateway to your frontend public Railway URL.
+#     Set ALLOWED_ORIGINS on rag-service to the same URL.
+#
+#  ── Private networking ───────────────────────────────────────────
+#  Services in the same Railway project communicate over private networking:
+#     frontend  →  gateway     : http://gateway.railway.internal:4000
+#     gateway   →  rag-service : http://rag-service.railway.internal:8000
+#
+#  These hostnames are only available inside Railway — not from the internet.
+# ─────────────────────────────────────────────────────────────────
+
+[build]
+builder = "NIXPACKS"    # fallback if Railway auto-detects the root (unused in monorepo)

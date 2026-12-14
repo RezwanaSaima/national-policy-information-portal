@@ -1,0 +1,4 @@
+# Crawler worker requirements — extends requirements.txt with browser automation.
+# Used by Dockerfile.crawler only (not the main API service image).
+-r requirements.txt
+playwright>=1.45.0

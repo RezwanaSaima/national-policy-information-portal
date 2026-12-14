@@ -1,0 +1,31 @@
+# Crawler worker image — extends the API image with Playwright (Chromium).
+# Build this separately when you need JS-rendered page crawling:
+#   docker build -f Dockerfile.crawler -t npip-crawler .
+FROM python:3.11-slim
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends wget \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-crawler.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Install Chromium + all its system deps via the playwright CLI
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN python -m playwright install --with-deps chromium \
+    && chmod -R 755 /ms-playwright
+
+COPY main.py   ./
+COPY app/      ./app/
+COPY ingest/   ./ingest/
+COPY workers/  ./workers/
+
+ENV HF_HOME=/model_cache
+ENV TRANSFORMERS_CACHE=/model_cache
+
+RUN addgroup --system npip && adduser --system --ingroup npip npip \
+    && chown -R npip:npip /app \
+    && mkdir -p /model_cache && chown npip:npip /model_cache
+USER npip
+
+CMD ["python", "-m", "workers.crawl_worker", "--all", "--depth", "2"]

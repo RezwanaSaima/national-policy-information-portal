@@ -1,0 +1,28 @@
+[build]
+builder        = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand         = "uvicorn main:app --host 0.0.0.0 --port 8000 --workers 1"
+healthcheckPath      = "/api/v1/health"
+healthcheckTimeout   = 600          # BGE-M3 download on first deploy can take 10+ min
+restartPolicyType    = "ON_FAILURE"
+restartPolicyMaxRetries = 5
+
+# ── Railway environment variables (set in Railway dashboard) ──────
+# ENVIRONMENT           = production
+# PORT                  = 8000
+# GROQ_API_KEY          = <your Groq API key>
+# GROQ_MODEL            = llama-3.1-70b-versatile
+# JWT_SECRET            = <same value as gateway JWT_SECRET>
+# QDRANT_URL            = <Railway Qdrant plugin URL or external Qdrant Cloud URL>
+# QDRANT_API_KEY        = <Qdrant API key if using Qdrant Cloud>
+# QDRANT_COLLECTION_NAME = npip_policies
+# ALLOWED_ORIGINS       = https://your-frontend.railway.app,https://your-gateway.railway.app
+# HF_HOME               = /model_cache
+# TRANSFORMERS_CACHE    = /model_cache
+#
+# ── IMPORTANT: mount a Railway volume to /model_cache ─────────────
+# In Railway dashboard → rag-service → Volumes → Mount at /model_cache
+# This persists the BGE-M3 model weights across restarts (~4.5 GB).
+# Without a volume the model re-downloads on every cold start.
