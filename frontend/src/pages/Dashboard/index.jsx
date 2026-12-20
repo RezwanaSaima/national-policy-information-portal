@@ -12,6 +12,7 @@ import { TrustSection }      from './components/TrustSection'
 import { RecentDocuments }   from './components/RecentDocuments'
 import { PortalOverview }    from './components/PortalOverview'
 import { DashboardFooter }   from './components/DashboardFooter'
+import { SidebarLandmark }   from '@/components/landmarks'
 import { useSearch }         from '@/hooks/useSearch'
 import { useUIStore }        from '@/store'
 
@@ -44,7 +45,8 @@ export default function Dashboard() {
       <div className="app-shell-body flex flex-1 overflow-hidden">
 
         {/* Desktop sidebar — hidden below md breakpoint */}
-        <AppSidebar className="hidden md:flex" />
+        {/* On xl+ the heritage card sits in the right panel, where it has room */}
+        <AppSidebar className="hidden md:flex" landmarkClassName="xl:hidden" />
 
         <MainContent>
           {/* Search bar — always visible at the top of main content */}
@@ -95,6 +97,12 @@ export default function Dashboard() {
         <SourcePanel>
           <RecentDocuments />
           <PortalOverview />
+          <div className="px-2 pt-3">
+            <p className="px-2 mb-2 text-[9px] font-semibold text-white/40 uppercase tracking-widest">
+              Bangladesh Heritage
+            </p>
+            <SidebarLandmark heightDesktop={210} />
+          </div>
         </SourcePanel>
 
       </div>

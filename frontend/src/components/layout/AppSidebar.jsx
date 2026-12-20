@@ -18,7 +18,7 @@ import governmentSeal       from '@/assets/brand/government-seal.jpg'
  * Hidden on mobile — MobileNavigation provides the drawer equivalent.
  * Shown on md+ via AppShell's `hidden md:flex` wrapper.
  */
-export function AppSidebar({ className }) {
+export function AppSidebar({ className, landmarkClassName }) {
   const { t } = useTranslation()
 
   return (
@@ -71,13 +71,15 @@ export function AppSidebar({ className }) {
       <div className="flex-1 overflow-y-auto scrollbar-hide px-2 py-3">
         <SidebarNav />
 
-        {/* ── 3. Heritage landmark card (scrolls with the menu) ────── */}
-        <div className="px-2 mt-4 mb-1">
-          <p className="text-[9px] font-semibold text-white/25 uppercase tracking-widest px-1">
-            Bangladesh Heritage
-          </p>
+        <div className={landmarkClassName}>
+          {/* ── 3. Heritage landmark card (scrolls with the menu) ────── */}
+          <div className="px-2 mt-4 mb-1">
+            <p className="text-[9px] font-semibold text-white/25 uppercase tracking-widest px-1">
+              Bangladesh Heritage
+            </p>
+          </div>
+          <SidebarLandmark className="mx-0" />
         </div>
-        <SidebarLandmark className="mx-0" />
       </div>
 
       {/* ── 4. Bottom utilities ──────────────────────────────────── */}
