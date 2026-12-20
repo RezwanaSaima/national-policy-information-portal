@@ -29,7 +29,7 @@ async def health_check() -> dict:
                 info = await asyncio.wait_for(
                     client.get_collection(settings.QDRANT_COLLECTION_NAME), timeout=2.0
                 )
-                count = info.vectors_count or 0
+                count = info.points_count or 0
                 checks["qdrant"] = "ok"
                 checks["collection"] = "ok" if count > 0 else "empty — run ingest to add documents"
                 checks["vector_count"] = str(count)

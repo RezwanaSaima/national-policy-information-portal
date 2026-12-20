@@ -93,7 +93,7 @@ def collection_stats(client: QdrantClient) -> dict:
     return {
         "exists": True,
         "collection": COLLECTION_NAME,
-        "vectors_count": info.vectors_count,
+        "vectors_count": info.points_count,
         "points_count": info.points_count,
         "status": info.status,
         "dense_dim": DENSE_DIM,

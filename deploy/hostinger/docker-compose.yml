@@ -1,0 +1,89 @@
+# Production stack for the Hostinger VPS. Only the web container is published,
+# on localhost; Caddy on the host terminates HTTPS in front of it.
+#
+#   docker compose --env-file /root/npip.env -f deploy/hostinger/docker-compose.yml up -d --build
+#
+# /root/npip.env holds: JWT_SECRET, ADMIN_USERNAME, ADMIN_PASSWORD,
+# POSTGRES_PASSWORD, REDIS_PASSWORD, PUBLIC_URL, ENVIRONMENT,
+# LLM_PROVIDER, DEEPSEEK_API_KEY or GROQ_API_KEY.
+name: npip
+
+x-common: &common
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '3' }
+
+services:
+  qdrant:
+    <<: *common
+    image: qdrant/qdrant:latest
+    mem_limit: 1g
+    volumes: [qdrant_data:/qdrant/storage]
+
+  postgres:
+    <<: *common
+    image: postgres:16-alpine
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: npip
+      POSTGRES_USER: npip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../../infrastructure/sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U npip -d npip]
+      interval: 10s
+      retries: 10
+
+  redis:
+    <<: *common
+    image: redis:7-alpine
+    mem_limit: 256m
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:?}
+    volumes: [redis_data:/data]
+
+  rag-service:
+    <<: *common
+    build: ../../rag-service
+    mem_limit: 2g
+    env_file: /root/npip.env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      HF_HOME: /model_cache
+      FASTEMBED_CACHE_PATH: /model_cache
+      ALLOWED_ORIGINS: ${PUBLIC_URL:?}
+    volumes: [rag_model_cache:/model_cache]
+    depends_on: [qdrant]
+
+  gateway:
+    <<: *common
+    build: ../../gateway
+    mem_limit: 512m
+    env_file: /root/npip.env
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      RAG_SERVICE_URL: http://rag-service:8000
+      DATABASE_URL: postgres://npip:${POSTGRES_PASSWORD}@postgres:5432/npip
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      CORS_ORIGINS: ${PUBLIC_URL}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  web:
+    <<: *common
+    build:
+      context: ../..
+      dockerfile: frontend/Dockerfile
+    mem_limit: 128m
+    ports: ['127.0.0.1:8300:80']
+    depends_on: [gateway, rag-service]
+
+volumes:
+  qdrant_data:
+  postgres_data:
+  redis_data:
+  rag_model_cache:

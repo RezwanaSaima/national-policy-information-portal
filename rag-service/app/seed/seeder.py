@@ -35,7 +35,7 @@ async def seed_if_empty() -> int:
     client = get_qdrant_client()
     try:
         info = await client.get_collection(COLLECTION_NAME)
-        existing_count = info.vectors_count or 0
+        existing_count = info.points_count or 0
     except Exception:
         existing_count = 0
 

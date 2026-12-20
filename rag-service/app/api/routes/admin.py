@@ -42,7 +42,7 @@ async def admin_stats(
         status_val = info.status.value if hasattr(info.status, "value") else str(info.status)
         collection = CollectionStats(
             name=settings.QDRANT_COLLECTION_NAME,
-            vectors_count=info.vectors_count or 0,
+            vectors_count=info.points_count or 0,
             status=status_val,
         )
     except Exception as exc:

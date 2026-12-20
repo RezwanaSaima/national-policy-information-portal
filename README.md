@@ -59,7 +59,7 @@ Returns a cited answer in the user's language with source documents
 | Vector DB | Qdrant (single `npip_policies` collection) |
 | i18n | i18next · Bengali (বাংলা) + English |
 | Voice | Web Speech API → Groq Whisper transcription |
-| Deployment | Railway (three services) · Docker · nginx |
+| Deployment | Hostinger VPS · Docker Compose ([deploy/hostinger](deploy/hostinger/docker-compose.yml)) · nginx |
 
 **Hard constraints (never violate):**
 - Frontend: JavaScript only — TypeScript, `.ts`, `.tsx` are prohibited
