@@ -35,20 +35,21 @@ export default function Dashboard() {
   const showQA = !!data || isPending || !!error
 
   return (
-    <div className="h-[100dvh] flex flex-col overflow-hidden bg-navy-950">
+    {/* The whole page scrolls so the hero moves out of the way; side panels stick */}
+    <div className="h-[100dvh] overflow-y-auto overflow-x-hidden bg-navy-950">
 
       {/* Full-bleed government header — Parliament SVG + flag + branding + controls.
           DashboardHeader already contains MobileNav (hamburger + drawer) for mobile. */}
       <DashboardHeader />
 
       {/* Body row: sidebar | main content | right panel */}
-      <div className="app-shell-body flex flex-1 overflow-hidden">
+      <div className="app-shell-body flex items-start">
 
         {/* Desktop sidebar — hidden below md breakpoint */}
         {/* On xl+ the heritage card sits in the right panel, where it has room */}
-        <AppSidebar className="hidden md:flex" landmarkClassName="xl:hidden" />
+        <AppSidebar className="hidden md:flex sticky top-0 h-[100dvh]" landmarkClassName="xl:hidden" />
 
-        <MainContent>
+        <MainContent className="min-w-0 min-h-[100dvh] overflow-x-clip overflow-y-visible">
           {/* Search bar — always visible at the top of main content */}
           <div className="px-4 lg:px-6 pt-5 pb-3">
             <SearchSection onSearch={handleSearch} isLoading={isPending} />
@@ -94,7 +95,7 @@ export default function Dashboard() {
           <DashboardFooter />
         </MainContent>
 
-        <SourcePanel>
+        <SourcePanel className="sticky top-0 h-[100dvh]">
           <div className="shrink-0 pt-3">
             <p className="px-2 mb-2 text-[9px] font-semibold text-white/40 uppercase tracking-widest">
               Bangladesh Heritage
