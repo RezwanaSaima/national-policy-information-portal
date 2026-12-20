@@ -88,7 +88,7 @@ export function SidebarLandmark({
         <div
           className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wider"
           style={{
-            background: `${currentLandmark.accentColor}26`,
+            background: 'rgba(6,13,26,0.82)',
             border:     `1px solid ${currentLandmark.accentColor}40`,
             color:      currentLandmark.accentColor,
           }}
