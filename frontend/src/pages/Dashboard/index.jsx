@@ -34,8 +34,8 @@ export default function Dashboard() {
 
   const showQA = !!data || isPending || !!error
 
+  // The whole page scrolls so the hero moves out of the way; side panels stick.
   return (
-    {/* The whole page scrolls so the hero moves out of the way; side panels stick */}
     <div className="h-[100dvh] overflow-y-auto overflow-x-hidden bg-navy-950">
 
       {/* Full-bleed government header — Parliament SVG + flag + branding + controls.
