@@ -95,14 +95,14 @@ export default function Dashboard() {
         </MainContent>
 
         <SourcePanel>
-          <RecentDocuments />
-          <PortalOverview />
-          <div className="px-2 pt-3">
+          <div className="shrink-0 pt-3">
             <p className="px-2 mb-2 text-[9px] font-semibold text-white/40 uppercase tracking-widest">
               Bangladesh Heritage
             </p>
             <SidebarLandmark heightDesktop={210} />
           </div>
+          <RecentDocuments />
+          <PortalOverview />
         </SourcePanel>
 
       </div>
