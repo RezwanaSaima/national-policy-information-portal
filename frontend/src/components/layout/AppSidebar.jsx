@@ -70,16 +70,14 @@ export function AppSidebar({ className }) {
       {/* ── 2. Navigation ────────────────────────────────────────── */}
       <div className="flex-1 overflow-y-auto scrollbar-hide px-2 py-3">
         <SidebarNav />
-      </div>
 
-      {/* ── 3. Heritage landmark card ─────────────────────────────── */}
-      <div className="shrink-0">
-        <div className="px-2 mb-1">
+        {/* ── 3. Heritage landmark card (scrolls with the menu) ────── */}
+        <div className="px-2 mt-4 mb-1">
           <p className="text-[9px] font-semibold text-white/25 uppercase tracking-widest px-1">
             Bangladesh Heritage
           </p>
         </div>
-        <SidebarLandmark />
+        <SidebarLandmark className="mx-0" />
       </div>
 
       {/* ── 4. Bottom utilities ──────────────────────────────────── */}

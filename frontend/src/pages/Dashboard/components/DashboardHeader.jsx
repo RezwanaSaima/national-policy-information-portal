@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Bell, ChevronDown, Moon, Sun, User } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
 import { MobileNav } from '@/components/common/MobileNav'
 import { useUIStore } from '@/store'
@@ -59,28 +59,6 @@ export function DashboardHeader() {
               {darkMode ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
 
-            {/* Notification bell */}
-            <button
-              className="relative w-8 h-8 rounded-lg bg-white/[0.06] border border-white/[0.10] flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/[0.12] transition-colors"
-              aria-label={t('common.notifications')}
-            >
-              <Bell className="h-3.5 w-3.5" />
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-bd-red text-white text-[9px] font-bold flex items-center justify-center leading-none">
-                3
-              </span>
-            </button>
-
-            {/* User profile */}
-            <button className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/[0.10] hover:bg-white/[0.12] transition-colors">
-              <div className="w-6 h-6 rounded-full bg-bd-green/30 border border-bd-green/50 flex items-center justify-center shrink-0">
-                <User className="h-3.5 w-3.5 text-bd-green" />
-              </div>
-              <div className="hidden sm:block text-left">
-                <p className="text-[10px] text-gray-400 leading-none">{t('common.welcome')}</p>
-                <p className="text-[11px] text-white font-medium leading-tight">{t('common.guest')}</p>
-              </div>
-              <ChevronDown className="h-3 w-3 text-gray-500 hidden sm:block" />
-            </button>
           </div>
         </div>
 

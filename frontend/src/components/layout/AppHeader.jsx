@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Menu, Bell, ChevronRight } from 'lucide-react'
+import { Menu, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
 
@@ -96,38 +96,6 @@ export function AppHeader({ onMenuOpen, className }) {
       <div className="flex items-center gap-2 shrink-0">
         {/* Language toggle — desktop shows full switcher, mobile shows compact */}
         <LanguageSwitcher />
-
-        {/* Notifications — placeholder */}
-        <button
-          type="button"
-          className={cn(
-            'relative flex items-center justify-center w-8 h-8 rounded-lg',
-            'text-white/50 hover:text-white hover:bg-white/[0.07]',
-            'transition-colors duration-150',
-          )}
-          aria-label={t('common.notifications')}
-        >
-          <Bell className="w-4 h-4" />
-          {/* Unread dot — placeholder */}
-          <span
-            className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-bd-red"
-            aria-hidden="true"
-          />
-        </button>
-
-        {/* User avatar / login placeholder */}
-        <button
-          type="button"
-          className={cn(
-            'w-8 h-8 rounded-full flex items-center justify-center shrink-0',
-            'text-[11px] font-bold text-white transition-opacity hover:opacity-80',
-          )}
-          style={{ background: 'linear-gradient(135deg, #006A4E 0%, #004D38 100%)' }}
-          aria-label={t('common.login')}
-          title={t('common.guest')}
-        >
-          {t('common.guest').charAt(0).toUpperCase()}
-        </button>
       </div>
     </header>
   )

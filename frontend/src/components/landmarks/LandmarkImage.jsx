@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
-import { LANDMARK_FADE_DURATION, CATEGORY_META } from '@/data/landmarks'
+import { LANDMARK_FADE_DURATION } from '@/data/landmarks'
 
 /**
  * Renders a landmark photograph with:
@@ -35,6 +35,7 @@ export function LandmarkImage({ landmark, isTransitioning, className, style }) {
           key={landmark.id}
           src={landmark.image}
           alt={landmark.alt}
+          title={landmark.credit}
           onError={() => setImgError(true)}
           style={{
             width:       '100%',
@@ -58,7 +59,6 @@ export function LandmarkImage({ landmark, isTransitioning, className, style }) {
 /** Styled SVG fallback — shown when the image URL fails to resolve */
 function LandmarkFallback({ landmark, opacity, transition }) {
   const accent  = landmark.accentColor ?? '#006A4E'
-  const catMeta = CATEGORY_META[landmark.category] ?? {}
 
   return (
     <div
@@ -68,10 +68,6 @@ function LandmarkFallback({ landmark, opacity, transition }) {
         width:      '100%',
         height:     '100%',
         background: `linear-gradient(135deg, #060D1A 0%, #0B1628 50%, #102238 100%)`,
-        display:    'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
         opacity,
         transition,
         position:   'relative',
@@ -126,42 +122,6 @@ function LandmarkFallback({ landmark, opacity, transition }) {
         ))}
       </svg>
 
-      {/* Label overlay */}
-      <div style={{
-        position:   'relative',
-        zIndex:     2,
-        textAlign:  'center',
-        padding:    '16px',
-      }}>
-        {catMeta.label && (
-          <div style={{
-            fontSize:       '11px',
-            fontWeight:     600,
-            letterSpacing:  '0.1em',
-            textTransform:  'uppercase',
-            color:          accent,
-            marginBottom:   '8px',
-            opacity:        0.9,
-          }}>
-            {catMeta.label}
-          </div>
-        )}
-        <div style={{
-          fontSize:   '20px',
-          fontWeight: 700,
-          color:      '#fff',
-          lineHeight: 1.3,
-          marginBottom: '4px',
-        }}>
-          {landmark.name}
-        </div>
-        <div style={{
-          fontSize: '13px',
-          color:    'rgba(255,255,255,0.55)',
-        }}>
-          {landmark.location}
-        </div>
-      </div>
     </div>
   )
 }
